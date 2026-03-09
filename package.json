@@ -1,0 +1,22 @@
+{
+  "name": "janggigo2",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Korean Janggi AI Game with Phaser 3",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.2.0",
+    "@capacitor/core": "^8.2.0",
+    "phaser": "^3.80.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.2.0",
+    "@playwright/test": "^1.58.2",
+    "typescript": "^5.4.0",
+    "vite": "^5.4.0"
+  }
+}
