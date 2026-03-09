@@ -27,12 +27,47 @@ Phaser 3로 개발되어 안드로이드 앱으로 배포되는 한국 장기(Ja
    # 테스트 실행 (브라우저 자동화)
    npx playwright test
    ```
-4. 안드로이드 빌드 (오픈코드 환경)
-   - 플레이스토어 배포를 위한 서명 키(Keystore) 생성이 빌드 과정에 포함되어 있습니다.
+4. 안드로이드 빌드 (로컬 환경)
+   - 플레이스토어 배포를 위한 서명 키(Keystore) 설정이 필요합니다. 아래 '환경 변수 설정 안내'를 참조하세요.
+
+#### 안드로이드 빌드 환경 변수 설정 안내
+
+안드로이드 빌드 과정에서 서명 키(Keystore) 정보를 안전하게 관리하기 위해 환경 변수를 사용합니다. `android/app/build.gradle`에서는 아래 변수명을 참조합니다:
+
+- `ANDROID_KEYSTORE_PASSWORD`
+- `ANDROID_KEY_PASSWORD`
+- `ANDROID_KEY_ALIAS`
+
+환경 변수에는 실제 비밀번호나 키 정보를 직접 입력하지 마세요. 아래 예시 값은 참고용입니다.
+
+##### macOS/Linux (bash/zsh)
+
+1. 터미널에서 아래 명령어를 입력하거나, `~/.bashrc` 또는 `~/.zshrc` 파일에 추가하세요:
    ```bash
-   # 빌드 명령어 예시 (환경에 맞게 수정 필요)
-   npm run build:android
+   export ANDROID_KEYSTORE_PASSWORD="예시_비밀번호"
+   export ANDROID_KEY_PASSWORD="예시_키패스워드"
+   export ANDROID_KEY_ALIAS="예시_별칭"
    ```
+2. 파일을 수정한 후에는 터미널을 재시작하거나 아래 명령어로 적용하세요:
+   ```bash
+   source ~/.bashrc   # bash 사용 시
+   source ~/.zshrc    # zsh 사용 시
+   ```
+
+##### Windows
+
+1. 시스템 환경 변수 설정 창을 엽니다:
+   - [윈도우 검색] → "환경 변수" 입력 → "시스템 환경 변수 편집" 선택
+   - "환경 변수(N)..." 버튼 클릭
+2. "시스템 변수" 또는 "사용자 변수"에서 아래 변수들을 각각 추가하세요:
+   - 변수 이름: `ANDROID_KEYSTORE_PASSWORD`, 값: 예시_비밀번호
+   - 변수 이름: `ANDROID_KEY_PASSWORD`, 값: 예시_키패스워드
+   - 변수 이름: `ANDROID_KEY_ALIAS`, 값: 예시_별칭
+3. 환경 변수 설정 후, 새로운 터미널(명령 프롬프트/PowerShell)을 열어야 적용됩니다.
+
+> 환경 변수에 실제 민감 정보를 입력할 때는 외부에 노출되지 않도록 주의하세요.
+
+이 설정이 완료되면 안드로이드 스튜디오에서 프로젝트를 열거나 터미널에서 빌드가 가능합니다.
 
 ## 사용법
 

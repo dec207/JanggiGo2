@@ -87,9 +87,11 @@ export function generateMoves(piece: Piece, board: IBoard): Position[] {
         if (dist >= 4) {
           // 2-step corner-to-corner diagonal: CHA slides through center
           const mid = { row: (a.row + b.row) / 2, col: (a.col + b.col) / 2 };
+          // CHA can only slide from corner to corner if center is empty, and only to the opposite corner
           if (a.row === row && a.col === col) {
             if (!board.getPieceAt(mid)) {
               const target = board.getPieceAt(b);
+              // Only allow move if target is empty or capturable (not own piece)
               if (!target || canCapture(piece, target)) moves.push(b);
             }
           } else if (b.row === row && b.col === col) {
@@ -99,7 +101,7 @@ export function generateMoves(piece: Piece, board: IBoard): Position[] {
             }
           }
         } else {
-          // 1-step diagonal
+          // 1-step diagonal: only allow 1-step, not sliding
           if (a.row === row && a.col === col) {
             const target = board.getPieceAt(b);
             if (!target || canCapture(piece, target)) moves.push(b);
